@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AUTH SERVER (5000)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/auth_server.py",   // 각각 실행할 .py 파일
+      "console": "integratedTerminal",                  // 기존 PowerShell과 동일하게 실행
+      "justMyCode": true                                // false : Flask 내부까지 step-in 가능
+    },
+    {
+      "name": "GIVC SERVER (5001)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/givc_server.py",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "CHATPRO SERVER (5002)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/chatgivc_pro_server.py",
+      "console": "integratedTerminal",
+      "justMyCode": true 
+    }
+  ]
+}
