@@ -43,3 +43,8 @@ ChatGIVC PRO 접속 (AES 암호화 전송)
 
 ④ chatPRO 화면 확인
 정상이라면 chatPRO 메인(/chat_main)이 보이고 사용자 정보/만료시간/갱신 버튼이 뜹니다.
+
+
+### 디버깅 하기위한 셋팅
+1. .vscode / launch.json 파일 추가
+2. Run and Debug  후 F5(실행), F10(다음 줄) , F11(함수내부)
