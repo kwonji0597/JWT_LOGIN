@@ -278,6 +278,9 @@ def refresh_jwt():
     except Exception as e:
         return f"❌ Refresh 실패: {str(e)}", 500
     
+@app.get("/healthz")
+def healthz():
+    return {"status": "ok"}, 200
 
 if __name__ == "__main__":
     app.run(port=5002, debug=True)
