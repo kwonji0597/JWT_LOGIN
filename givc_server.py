@@ -65,12 +65,13 @@ def login():
         session["access_token"] = data["access_token"]
         session["refresh_token"] = data["refresh_token"]
         session["user_id"] = user_id
+        safe_user_id = html.escape(str(session.get("user_id", "")), quote=True)
 
         return f"""
         ✅ 간편인증 성공<br><br>
         Access Token: {session['access_token']}<br>
         Refresh Token: {session['refresh_token']}<br>
-        사용자아이디: {session['user_id']}<br><br>
+        사용자아이디: {safe_user_id}<br><br>
         <a href="/issue_and_send">ChatGIVC PRO 접속 (AES 암호화 전송)</a>
         """
     else:
