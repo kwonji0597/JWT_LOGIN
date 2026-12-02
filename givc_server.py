@@ -9,6 +9,7 @@ GIVC 분석시스템 서버
 6️⃣ AES-256-GCM으로 JWT 암호화하여 chatGIVC PRO로 전송
 """
 
+
 from flask import Flask, request, redirect, session, jsonify
 import requests, jwt, html
 from datetime import datetime, timedelta, UTC
@@ -68,9 +69,9 @@ def login():
 
         return f"""
         ✅ 간편인증 성공<br><br>
-        Access Token: {session['access_token']}<br>
-        Refresh Token: {session['refresh_token']}<br>
-        사용자아이디: {session['user_id']}<br><br>
+        Access Token: {html.escape(session['access_token'])}<br>
+        Refresh Token: {html.escape(session['refresh_token'])}<br>
+        사용자아이디: {html.escape(session['user_id'])}<br><br>
         <a href="/issue_and_send">ChatGIVC PRO 접속 (AES 암호화 전송)</a>
         """
     else:
@@ -109,7 +110,7 @@ def issue_and_send():
         "aud": "https://chatgivc-pro.krr",
         "user_id": session["user_id"],
         "role": "RESEARCHER",
-        "organization": "한국기계산업",
+        "organization": "한국기계산업222",
         "exp": datetime.now(UTC) + timedelta(minutes=2),
         "refresh_token": session["refresh_token"]  # chatGIVC PRO가 필요 시 사용할 수 있도록 포함
     }
