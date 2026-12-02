@@ -109,7 +109,7 @@ def issue_and_send():
         "aud": "https://chatgivc-pro.krr",
         "user_id": session["user_id"],
         "role": "RESEARCHER",
-        "organization": "한국기계산업2",
+        "organization": "한국기계산업222",
         "exp": datetime.now(UTC) + timedelta(minutes=2),
         "refresh_token": session["refresh_token"]  # chatGIVC PRO가 필요 시 사용할 수 있도록 포함
     }
