@@ -235,6 +235,9 @@ def api_refresh_jwt():
     encrypted = aes_gcm_encrypt(jwt_token.encode())
     return jsonify(encrypted), 200
 
+@app.get("/healthz")
+def healthz():
+    return {"status": "ok"}, 200
 
 if __name__ == "__main__":
     app.run(port=5001, debug=True)

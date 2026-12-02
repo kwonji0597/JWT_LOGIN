@@ -116,7 +116,9 @@ def refresh_access_token():
     except jwt.InvalidTokenError as e:
         return jsonify({"status": "invalid", "error": str(e)}), 403
     
-
+@app.get("/healthz")
+def healthz():
+    return {"status": "ok"}, 200
 
 if __name__ == "__main__":
     app.run(port=5000, debug=True)
