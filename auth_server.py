@@ -4,6 +4,7 @@
 PASS / 카카오 / 네이버 등의 인증서버 역할을 모의로 구현한 서버입니다.
 Access Token + Refresh Token 발급 및 갱신 기능을 제공합니다.
 """
+import requests, jwt, html, os
 
 from flask import Flask, request, jsonify
 import jwt
@@ -121,4 +122,4 @@ def healthz():
     return {"status": "ok"}, 200
 
 if __name__ == "__main__":
-    app.run(port=5000, debug=True)
+    app.run(port=5002, debug=os.getenv("FLASK_DEBUG") == "1")
