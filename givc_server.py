@@ -8,6 +8,7 @@ GIVC 분석시스템 서버
 5️⃣ 내부용 JWT 생성
 6️⃣ AES-256-GCM으로 JWT 암호화하여 chatGIVC PRO로 전송
 """
+import requests, jwt, html, os
 
 
 from flask import Flask, request, redirect, session, jsonify
@@ -66,12 +67,13 @@ def login():
         session["access_token"] = data["access_token"]
         session["refresh_token"] = data["refresh_token"]
         session["user_id"] = user_id
+        safe_user_id = html.escape(str(session.get("user_id", "")), quote=True)
 
         return f"""
         ✅ 간편인증 성공<br><br>
-        Access Token: {html.escape(session['access_token'])}<br>
-        Refresh Token: {html.escape(session['refresh_token'])}<br>
-        사용자아이디: {html.escape(session['user_id'])}<br><br>
+        Access Token: {session['access_token']}<br>
+        Refresh Token: {session['refresh_token']}<br>
+        사용자아이디: {safe_user_id}<br><br>
         <a href="/issue_and_send">ChatGIVC PRO 접속 (AES 암호화 전송)</a>
         """
     else:
@@ -241,4 +243,4 @@ def healthz():
     return {"status": "ok"}, 200
 
 if __name__ == "__main__":
-    app.run(port=5001, debug=True)
+    app.run(port=5001, debug=os.getenv("FLASK_DEBUG") == "1")
