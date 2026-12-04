@@ -108,11 +108,11 @@ def issue_and_send():
 
     # 3. 새 JWT 생성 (내부용) - exp 2분 (여기서 처음으로 exp 설정)
     payload = {
-        "iss": "https://givc.or.krrgi",
-        "aud": "https://chatgivc-pro.krr",
+        "iss": "https://givc.or.kr",
+        "aud": "https://chatgivc-pro.kr",
         "user_id": session["user_id"],
         "role": "RESEARCHER",
-        "organization": "한국기계산업222",
+        "organization": "한국기계산업진흥회",
         "exp": datetime.now(UTC) + timedelta(minutes=2),
         "refresh_token": session["refresh_token"]  # chatGIVC PRO가 필요 시 사용할 수 있도록 포함
     }
