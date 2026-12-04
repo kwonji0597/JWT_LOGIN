@@ -8,6 +8,7 @@ GIVC 분석시스템 서버
 5️⃣ 내부용 JWT 생성
 6️⃣ AES-256-GCM으로 JWT 암호화하여 chatGIVC PRO로 전송
 """
+import requests, jwt, html, os
 
 from flask import Flask, request, redirect, session, jsonify
 import requests, jwt, html
@@ -241,4 +242,4 @@ def healthz():
     return {"status": "ok"}, 200
 
 if __name__ == "__main__":
-    app.run(port=5001, debug=True)
+    app.run(port=5001, debug=os.getenv("FLASK_DEBUG") == "1")
