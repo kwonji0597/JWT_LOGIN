@@ -7,6 +7,7 @@ chatGIVC PRO 서버
 4. 검증 성공 시 사용자 세션 생성 및 메인 페이지로 이동
 5. 세션 만료 확인 버튼 추가
 """
+import requests, jwt, html, os
 
 from flask import Flask, request, session, redirect, jsonify, make_response
 import requests, jwt
@@ -283,4 +284,4 @@ def healthz():
     return {"status": "ok"}, 200
 
 if __name__ == "__main__":
-    app.run(port=5002, debug=True)
+    app.run(port=5002, debug=os.getenv("FLASK_DEBUG") == "1")
