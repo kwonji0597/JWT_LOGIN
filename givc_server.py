@@ -10,22 +10,22 @@ GIVC 분석시스템 서버
 """
 import requests, jwt, html, os
 
-
 from flask import Flask, request, redirect, session, jsonify
-import requests, jwt, html
 from datetime import datetime, timedelta, UTC
 from common_crypto import aes_gcm_encrypt
+from dotenv import load_dotenv
+load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = "givc_session_secret_789"
+app.secret_key = os.environ["GIVC_SESSION_SECRET"]
 
 # 외부 인증서버와 chatGIVC PRO 주소
-AUTH_SERVER = "http://localhost:5000"
-CHATPRO = "http://localhost:5002"
+AUTH_SERVER = os.getenv("AUTH_SERVER", "http://localhost:5000")
+CHATPRO = os.getenv("CHATPRO", "http://localhost:5002")
 
 # GIVC JWT 서명용 비밀키
-GIVC_SECRET = "givc_internal_jwt_123"
-GIVC_ALGO = "HS256"
+GIVC_SECRET = os.environ["GIVC_SECRET"]
+GIVC_ALGO = os.getenv("GIVC_ALGO", "HS256")
 
 @app.route("/login", methods=["GET"])
 def login_form():
