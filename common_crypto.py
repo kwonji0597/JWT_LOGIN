@@ -6,11 +6,15 @@ GIVC → chatGIVC PRO 구간에서 JWT 토큰을 암호화하는 데 사용됩�
 """
 
 import os, base64
+from dotenv import load_dotenv
+
 from Crypto.Cipher import AES
 from Crypto.Random import get_random_bytes
+load_dotenv() 
+
 
 # ✅ 데모용 AES256 키 (운영에서는 환경변수나 Secret Vault 사용)
-AES256_KEY = os.environ.get("AES256_KEY", "0123456789abcdef0123456789abcdef").encode()
+AES256_KEY = os.environ["AES256_KEY"].encode()
 
 def aes_gcm_encrypt(plaintext: bytes) -> dict:
     """

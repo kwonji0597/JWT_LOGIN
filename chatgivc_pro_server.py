@@ -8,21 +8,23 @@ chatGIVC PRO 서버
 5. 세션 만료 확인 버튼 추가
 """
 import requests, jwt, html, os
+import pytz  # pip install pytz
 
+from dotenv import load_dotenv
 from flask import Flask, request, session, redirect, jsonify, make_response
-import requests, jwt
 from flask_cors import CORS   # ✅ 추가
 from datetime import datetime, UTC, timezone, timedelta
 from common_crypto import aes_gcm_decrypt
-import pytz  # pip install pytz
+
+load_dotenv()          # .env 파일을 읽어옵니다
 
 app = Flask(__name__)
 CORS(app)  # ✅ 모든 출처 허용 (테스트용, 이후 제한 가능)
-app.secret_key = "chatgivc_pro_session_secret_321"
+app.secret_key = os.environ["CHATPRO_SESSION_SECRET"]
 
 # GIVC 서버의 JWT 검증용 키
-GIVC_SECRET = "givc_internal_jwt_123"
-GIVC_ALGO = "HS256"
+GIVC_SECRET = os.environ["GIVC_SECRET"]
+GIVC_ALGO = os.getenv("GIVC_ALGO", "HS256")
 
 
 
