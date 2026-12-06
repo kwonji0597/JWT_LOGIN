@@ -4,17 +4,28 @@
 PASS / 카카오 / 네이버 등의 인증서버 역할을 모의로 구현한 서버입니다.
 Access Token + Refresh Token 발급 및 갱신 기능을 제공합니다.
 """
-import requests, jwt, html, os
+import jwt, os
 
+from dotenv import load_dotenv
 from flask import Flask, request, jsonify
-import jwt
 from datetime import datetime, timedelta, UTC
+
+load_dotenv()          # .env 파일을 읽어옵니다
 
 app = Flask(__name__)
 
 # JWT 서명용 비밀키 (실제 PASS/카카오/네이버는 자체 키 사용)
-AUTH_SECRET = "auth_server_secret_456"
-AUTH_ALGO = "HS256"
+
+# 전
+# AUTH_SECRET = "auth_server_secret_456"
+# AUTH_ALGO = "HS256"
+
+# 후
+AUTH_SECRET = os.environ["AUTH_SECRET"]           # 없으면 즉시 에러
+AUTH_ALGO = os.getenv("AUTH_ALGO", "HS256")       # 없으면 기본값
+
+DEMO_USER_ID = os.getenv("DEMO_USER_ID", "jiyoung")
+DEMO_USER_PW = os.getenv("DEMO_USER_PW", "1234")
 
 
 # 간편인증(로그인) 엔드포인트(/api/auth) : (access + refresh 토큰 발급)
@@ -30,7 +41,11 @@ def authenticate():
     password = data.get("password")
 
     # 단순 비밀번호 검증 (실제는 OAuth/인증서 기반 API)
-    if user_id == "jiyoung" and password == "1234":
+    # 전
+    #if user_id == "jiyoung" and password == "1234":
+
+    # 후
+    if user_id == DEMO_USER_ID and password == DEMO_USER_PW:
 
         # ✅ Access Token (유효시간: 1분)
         access_payload = {
