@@ -7,13 +7,13 @@ chatGIVC PRO 서버
 4. 검증 성공 시 사용자 세션 생성 및 메인 페이지로 이동
 5. 세션 만료 확인 버튼 추가
 """
-import requests, jwt, html, os
+import requests, jwt, os
 import pytz  # pip install pytz
 
 from dotenv import load_dotenv
 from flask import Flask, request, session, redirect, jsonify, make_response
 from flask_cors import CORS   # ✅ 추가
-from datetime import datetime, UTC, timezone, timedelta
+from datetime import datetime, UTC, timezone
 from common_crypto import aes_gcm_decrypt
 
 load_dotenv()          # .env 파일을 읽어옵니다
